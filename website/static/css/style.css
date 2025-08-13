@@ -1,0 +1,118 @@
+    .swiper-pagination-bullet {
+      background-color: black;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: red;
+    }
+
+    @media (max-width: 768px) {
+      .girl-standing {
+        display: none;
+      }
+    }
+
+    .btn-enquire {
+      background-color: white;
+      color: #e31e24;
+      border: 1px solid #e31e24;
+      transition: 0.3s ease;
+    }
+
+    .btn-enquire:hover,
+    .btn-enquire:focus {
+      background-color: #e31e24;
+      color: white;
+    }
+
+
+    /* Scroll wrapper */
+.scroll-wrapper {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+
+/* Each card */
+.course-card {
+  flex: 0 0 auto;
+  width: 300px;
+}
+
+/* Arrows */
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  background-color: white;
+  color: red;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.left-arrow {
+  left: -20px;
+}
+
+.right-arrow {
+  right: -20px;
+}
+
+/* Course text */
+.course-title {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.course-description {
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.accordion-button::after {
+        display: none !important;
+      }
+
+      .accordion-button {
+        background-color: #fff;
+        color: #000;
+      }
+
+      .accordion-button:not(.collapsed) {
+        background-color: #e31e24 !important;
+        color: #fff !important;
+      }
+
+      .faq-toggle-icon::after {
+        content: '+';
+      }
+
+      .accordion-button[aria-expanded="true"] .faq-toggle-icon::after {
+        content: '×';
+      }
+
+      .faq-toggle-icon {
+        margin-left: auto;
+      }
+      .counter {
+  font-size: 1.5rem;
+  transition: all 0.3s ease-in-out;
+}
+
+
+

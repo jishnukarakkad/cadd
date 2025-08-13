@@ -1,0 +1,563 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Executive Diploma | CADD Centre</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg px-5 py-1">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#" style="margin-left: 170px;">
+          <img src="{% static 'website/images/logo.png' %}" alt="CADD Centre Logo"
+            style="height: 180px; margin-bottom: 0; margin-top: 0; padding: 0;"></a>
+        <div class="d-flex ms-auto gap-4">
+          <a href="#hero" class="nav-link fw-semibold text-dark">Executive Diploma</a>
+          <a href="#overview" class="nav-link fw-semibold text-dark">Our Programs</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {% for banner in banners %}
+        <div class="swiper-slide">
+          <img src="{{ banner.image.url }}" class="img-fluid w-100" alt="{{ banner.title }}">
+        </div>
+        {% endfor %}
+      </div>
+      <div class="swiper-pagination position-absolute bottom-0"></div>
+    </div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+  <!-- Overview -->
+<!-- Overview -->
+<section class="py-5" id="overview">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <!-- Left Column: Description + Counters -->
+      <div class="col-lg-8">
+        <h2 class="fw-bold mb-3">
+          Master Certificate in Product Design <br>Training at Chennai, Selaiyur
+        </h2>
+        <p class="text-muted">
+          The domain of product design encompasses a wide range of creative and analytical skills – from imagining,
+          sketching, modeling to analyzing real-world performance. It involves mastering CAD tools for design,
+          simulation & analysis.
+        </p>
+        <p class="text-muted">
+          Product Design Training at CADD Centre equips students to use industry-specific tools to turn ideas into
+          reality with precision. This Master Certificate program is comprehensive and covers design basics,
+          engineering concepts, FEA and more.
+        </p>
+
+       <div class="row text-center mt-4">
+          <div class="col-6 col-md-3">
+            <img src="{% static 'website/images/icons/icon1.png' %}" class="mb-2" style="width: 40px;">
+            <h5 class="text-danger fw-bold">2 Million+</h5>
+            <p class="small">Engineers and Professionals trained</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <img src="{% static 'website/images/icons/icon2.png' %}" class="mb-2" style="width: 40px;">
+            <h5 class="text-danger fw-bold"><span class="counter" data-target="730">0</span></h5>
+            <p class="small">Training centres among the biggest in the World</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <img src="{% static 'website/images/icons/icon3.png' %}" class="mb-2" style="width: 40px;">
+            <h5 class="text-danger fw-bold"><span class="counter" data-target="24">0</span></h5>
+            <p class="small">Global Locations</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <img src="{% static 'website/images/icons/icon4.png' %}" class="mb-2" style="width: 40px;">
+            <h5 class="text-danger fw-bold"><span class="counter" data-target="100">0</span>+</h5>
+            <p class="small">Industry-ready Courses</p>
+          </div>
+        </div>
+      </div>
+
+        <!-- Enquiry Form -->
+        <div class="col-lg-4">
+          <div class="border rounded p-4 shadow">
+            <h4 class="text-danger fw-bold text-center mb-3">Enquire Now</h4>
+            <form>
+              <input type="text" class="form-control mb-2" placeholder="Name" required>
+
+              <!-- Country code dropdown + mobile number -->
+              <div class="input-group mb-2">
+                <select class="form-select" style="max-width: 100px;" required>
+                  <option value="+91" selected>+91</option>
+                  <option value="+1">+1</option>
+                  <option value="+44">+44</option>
+                  <option value="+61">+61</option>
+                  <option value="+971">+971</option>
+                </select>
+                <input type="tel" class="form-control" placeholder="Mobile Number" required>
+              </div>
+
+              <input type="email" class="form-control mb-2" placeholder="Email" required>
+
+              <select class="form-select mb-3" required>
+                <option value="" disabled selected>Select Profile</option>
+                <option>Student (1st, 2nd, 3rd year)</option>
+                <option>Student – Final year</option>
+                <option>Graduate, Job seeker</option>
+                <option>Working Professional</option>
+                <option>Recent Graduate</option>
+                <option>Career Changer</option>
+                <option>Entrepreneur</option>
+                <option>Intern/Trainee</option>
+                <option>Freelancer</option>
+                <option>Researcher</option>
+                <option>Job Seeker</option>
+              </select>
+
+              <!-- Fake reCAPTCHA visual only -->
+              <div class="d-flex align-items-center border p-2 mb-3" style="border-radius: 4px; background: #f9f9f9;">
+                <input class="form-check-input me-2" type="checkbox" id="fakeCaptcha">
+                <label for="fakeCaptcha" class="me-auto mb-0">I'm not a robot</label>
+                <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="reCAPTCHA" style="height: 25px;">
+              </div>
+
+              <button class="btn btn-dark w-100">Submit</button>
+            </form>
+          </div>
+        </div>
+
+  </section>
+
+  <h2 class="text-center fw-bold my-4">
+    Master Certificate in Product Design Course Curriculum
+  </h2>
+
+  <!--Eligibility-->
+  <section class="container py-2">
+    <h4 class="fw-bold" style="margin-left: 25px;">Eligibility</h4>
+    <ul class="ms-3">
+      <li>Mechanical engineering students</li>
+      <li>Product designers</li>
+      <li>Industrial designers</li>
+      <li>Diploma & ITI students in mechanical</li>
+      <li>Anyone interested in innovation</li>
+    </ul>
+  </section>
+
+  <!-- Modules -->
+  <section class="py-2" style="background-color: #fff7ef;">
+    <div class="container py-5">
+      <h3 class="fw-bold mb-4">Master Certificate in Product Design Course Modules</h3>
+      <div class="ms-3">
+        <div class="d-flex align-items-start mb-3">
+          <span class="mt-2 me-3 bg-danger rounded-circle"
+            style="width: 14px; height: 14px; display: inline-block;"></span>
+          <div class="mt-1">Engineering drawings</div>
+        </div>
+        <div class="d-flex align-items-start mb-3">
+          <span class="mt-2 me-3 bg-danger rounded-circle"
+            style="width: 14px; height: 14px; display: inline-block;"></span>
+          <div class="mt-1">Complex 3D models of mechanical components, assemblies</div>
+        </div>
+        <div class="d-flex align-items-start mb-3">
+          <span class="mt-2 me-3 bg-danger rounded-circle"
+            style="width: 14px; height: 14px; display: inline-block;"></span>
+          <div class="mt-1">Simulation of mechanical motion</div>
+        </div>
+        <div class="d-flex align-items-start mb-3">
+          <span class="mt-2 me-3 bg-danger rounded-circle"
+            style="width: 14px; height: 14px; display: inline-block;"></span>
+          <div class="mt-1">Assembly instructions</div>
+        </div>
+        <div class="d-flex align-items-start">
+          <span class="mt-2 me-3 bg-danger rounded-circle"
+            style="width: 14px; height: 14px; display: inline-block;"></span>
+          <div class="mt-1">Bill of Materials</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Opportunities -->
+  <section class="position-relative bg-white">
+    <div class="position-absolute d-none d-md-block" style="top: -440px; right: 240px; z-index: 2;">
+      <img src="{% static 'website/images/icons/girl.webp' %}" alt="Student" style="height: 440px;" />
+    </div>
+
+    <div style="background-color: #da1d1d;" class="text-white py-5 px-4 mt-5">
+      <h2 class="text-center fw-bold mb-4">
+        Master Certificate in Product Design Career - Opportunities
+      </h2>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <button class="btn btn-outline-light">Design Engineer</button>
+        <button class="btn btn-outline-light">Draftsman</button>
+        <button class="btn btn-outline-light">CAD Designer</button>
+        <button class="btn btn-outline-light">Design Engineer - New Product Development</button>
+        <button class="btn btn-outline-light">Process Design Engineer</button>
+        <button class="btn btn-outline-light">Mechanical Design Engineer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="py-5" style="background-color: #fff1e6;">
+    <div class="container text-center">
+      <h3 class="fw-bold mb-4">Master Certificate in Product Design Course – Key Features</h3>
+      <div class="row gy-4 justify-content-center">
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="{% static 'website/images/icons/accredited.png' %}" width="40" class="mb-2">
+          <p>Government accredited courses</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="{% static 'website/images/icons/practical.png' %}" width="40" class="mb-2">
+          <p>Practical approach to subjects</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="{% static 'website/images/icons/project.png' %}" width="40" class="mb-2">
+          <p>Exposure to real-world projects</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="{% static 'website/images/icons/Trainers.png' %}" width="40" class="mb-2">
+          <p>Trainers with hands-on experience</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="{% static 'website/images/icons/worldwide.png' %}" width="40" class="mb-2">
+          <p>Worldwide certification approval</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="{% static 'website/images/icons/industry.png' %}" width="40" class="mb-2">
+          <p>Industry experts approved curriculum</p>
+        </div>
+      </div>
+      <a href="#contact" class="btn mt-4 text-white" style="background-color: #e31e24;">Get Free Consultation from an
+        Expert</a>
+    </div>
+  </section>
+
+  <!-- Contact Info + Map -->
+  <section class="py-5" id="contact" style="background-color: #fff7f2;">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <!-- Contact Information -->
+        <div class="col-md-6">
+          <h5 class="fw-bold text-dark fs-10 mb-1">Contact</h5>
+          <h4 class="fw-bold text-danger fs-4 mb-1">CADD Centre</h4>
+          <h3 class="fw-bold text-dark fs-2">Chennai, Selaiyur</h3>
+          <p><i class="bi bi-geo-alt-fill text-danger me-2"></i>244, First, Velachery Main Road, Opp Aruvi
+            Hotel,<br>Rajakilpakkam, Selaiyur</p>
+          <p><i class="bi bi-envelope-fill text-danger me-2"></i>tn.selaiyur@caddcentre.com</p>
+          <p><i class="bi bi-telephone-fill text-danger me-2"></i><strong>9384664005</strong></p>
+        </div>
+
+        <!-- Embedded Google Map -->
+        <div class="col-md-6">
+          <div class="ratio ratio-4x3 rounded shadow">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.29683906015!2d80.1529583!3d12.9228919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f470b0c03db%3A0x1e29e315f1aa1c23!2sCADD%20Centre%20Selaiyur!5e0!3m2!1sen!2sin!4v1692205870721!5m2!1sen!2sin"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light">
+    <div class="container position-relative">
+      <h3 class="fw-bold mb-4 text-center">Trending Courses</h3>
+
+      <!-- Arrows -->
+      <button class="scroll-arrow left-arrow" onclick="scrollByAmount(-1)">&#8249;</button>
+      <button class="scroll-arrow right-arrow" onclick="scrollByAmount(1)">&#8250;</button>
+
+      <!-- Scroll Container -->
+      <div class="scroll-wrapper" id="scrollWrapper">
+        <div class="scroll-track" id="scrollTrack">
+          {% for c in courses %}
+          <div class="course-card">
+            <div class="card border shadow-sm" style="height: 450px; border-radius: 15px;">
+              <img src="{{ c.image.url }}" class="card-img-top"
+                style="height:180px; object-fit:cover; border-top-left-radius:15px; border-top-right-radius:15px;">
+              <div class="card-body d-flex flex-column">
+                <h6 class="course-title">{{ c.title }}</h6>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                  <span class="badge bg-danger text-white">₹{{ c.price }}</span>
+                  <span class="badge bg-danger text-white">{{ c.duration }}</span>
+                  {% if c.mode %}
+                  <span class="badge bg-danger text-white">{{ c.get_mode_display }}</span>
+                  {% endif %}
+                </div>
+                <p class="course-description flex-grow-1">{{ c.description }}</p>
+                <a href="#contact" class="btn btn-outline-danger btn-sm mt-auto w-100">Enquire Now</a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+
+  </style>
+
+  <script>
+
+  </script>
+
+
+
+
+  <!-- FAQ Section -->
+  <section class="py-5" style="background-color: #fff7ef;">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4">Frequently Asked Questions</h2>
+
+      <div class="accordion" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="accordion-item border-0 mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed d-flex justify-content-between align-items-center fw-semibold"
+              type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+              Why should I choose Chennai, Selaiyur for Product Design training and certification?
+              <span class="faq-toggle-icon ms-auto fw-bold" style="font-size: 1.2rem;"></span>
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Chennai, Selaiyur is fully equipped for product design training. It has a sophisticated design studio;
+              high-end hardware and latest - and most widely used - versions of relevant software. It employs
+              experienced instructors who have years of work experience / industry exposure.
+            </div>
+          </div>
+        </div>
+
+        <!-- Repeat for FAQ 2–5 -->
+        <!-- ... same structure as above, just change the id and text -->
+        <!-- FAQ 2 -->
+        <div class="accordion-item border-0 mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed d-flex justify-content-between align-items-center fw-semibold"
+              type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+              What resources does Chennai, Selaiyur provide to support participants in their Product Design skill
+              development journey?
+              <span class="faq-toggle-icon ms-auto fw-bold" style="font-size: 1.2rem;"></span>
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Chennai, Selaiyur has classrooms with modern pedagogical equipment. Students can have unlimited access to
+              studios and computer labs. The centre provides learning materials in desired formats. The trainers guide
+              students in their projects. Additional classes are provided for the students to clear their doubts. The
+              learning progress of students is constantly monitored by the training staff.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item border-0 mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed d-flex justify-content-between align-items-center fw-semibold"
+              type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+              What are the benefits of obtaining Master certification in Product Design?
+              <span class="faq-toggle-icon ms-auto fw-bold" style="font-size: 1.2rem;"></span>
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Product Design is a premium engineering skill. The job opportunities for Product Designers are only set to
+              grow. However, a lot depends on the certification. Chennai, Selaiyur certifications are recognised
+              worldwide for their objectivity, stringent standards, and comprehensiveness. Depending on the type of the
+              course, CADD Centre’s certifications are endorsed also by software companies, and government agencies such
+              as National Skill Development Corporation of India.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item border-0 mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed d-flex justify-content-between align-items-center fw-semibold"
+              type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+              Is product design training at Chennai, Selaiyur suitable for beginners with no prior experience?
+              <span class="faq-toggle-icon ms-auto fw-bold" style="font-size: 1.2rem;"></span>
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes, product design is an interesting and engaging subject. As long as students are passionate, anybody
+              with little or no prior experience can also learn the concepts and gain skills in due course. Besides
+              Chennai, Selaiyur courses are designed keeping beginners in mind. Though they are exhaustive in coverage,
+              the courses are also very accommodative.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="accordion-item border-0 mb-3">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed d-flex justify-content-between align-items-center fw-semibold"
+              type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+              How does Chennai, Selaiyur ensure the quality of its product design trainers?
+              <span class="faq-toggle-icon ms-auto fw-bold" style="font-size: 1.2rem;"></span>
+            </button>
+          </h2>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Chennai, Selaiyur employs Product Design instructors who are trained and certified by CADD Centre’s
+              Internal Training Academy. The train-the-trainer programs are conducted regularly. The teaching staff also
+              have the benefit of getting trained by software developers and industry experts. In addition, feedback of
+              students on the training methods of each staff is collected and used for their continuous improvement.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS Fix -->
+    <style>
+
+    </style>
+  </section>
+
+
+  <!-- Footer Section -->
+  <footer class="mt-5">
+    <div class="container-fluid border-top border-2 border-danger pt-4 pb-5" style="background-color: #fff;">
+      <div class="container">
+        <div class="row text-center text-md-start">
+          <!-- Corporate Address -->
+          <div class="col-md-3 mb-4">
+            <h6 class="fw-bold text-danger">Corporate Headquarters</h6>
+            <p class="mb-1">No. 25, Dr. Radhakrishnan Salai, Mylapore,</p>
+            <p class="mb-2">Chennai - 600 004, Tamil Nadu, India.</p>
+            <img src="{% static 'website/images/logo.png' %}" alt="CADD Centre Logo" style="height: 180px;">
+          </div>
+
+          <!-- Top Stream -->
+          <div class="col-md-3 mb-4 border-start border-2 ps-4">
+            <h6 class="fw-bold text-danger">Top Stream</h6>
+            <ul class="list-unstyled">
+              <li>Mechanical CADD</li>
+              <li>Civil CADD</li>
+              <li>Architectural CADD</li>
+              <li>Electrical CADD</li>
+              <li>Building Information Modeling</li>
+              <li>Information Technology</li>
+            </ul>
+          </div>
+
+          <!-- Certifications -->
+          <div class="col-md-3 mb-4 border-start border-2 ps-4">
+            <h6 class="fw-bold text-danger">Certifications</h6>
+            <ul class="list-unstyled">
+              <li>Proficient Certificate</li>
+              <li>Master Certificate</li>
+              <li>Expert Certificate</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <hr class="my-4" style="border-color: #ddd;">
+
+        <!-- Lower Footer Links -->
+        <div class="row text-center text-md-start">
+          <!-- Mechanical -->
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold text-danger">Mechanical</h6>
+            <ul class="list-unstyled small">
+              <li>AutoCAD Mechanical</li>
+              <li>ANSYS</li>
+              <li>CREO</li>
+              <li>NX CAD</li>
+              <li>Revit MEP</li>
+            </ul>
+          </div>
+
+          <!-- Architecture -->
+          <div class="col-md-3 mb-3 border-start border-2 ps-4">
+            <h6 class="fw-bold text-danger">Architecture, Engineering & Construction</h6>
+            <ul class="list-unstyled small">
+              <li>AutoCAD Electrical</li>
+              <li>AutoCAD Civil</li>
+              <li>3Ds Max (Max for Engineers)</li>
+              <li>STAAD Pro</li>
+              <li>5D BIM</li>
+              <li>5D BIM Using Navisworks</li>
+              <li>Revit Architecture</li>
+              <li>SketchUp</li>
+              <li>V-Ray</li>
+            </ul>
+          </div>
+
+          <!-- IT -->
+          <div class="col-md-2 mb-3 border-start border-2 ps-4">
+            <h6 class="fw-bold text-danger">Information Technology</h6>
+            <ul class="list-unstyled small">
+              <li>C</li>
+              <li>C++</li>
+              <li>Ethical Hacking</li>
+              <li>Java</li>
+              <li>Python</li>
+              <li>Robotic Design</li>
+            </ul>
+          </div>
+
+          <!-- Project Management -->
+          <div class="col-md-2 mb-3 border-start border-2 ps-4">
+            <h6 class="fw-bold text-danger">Project Management</h6>
+            <ul class="list-unstyled small">
+              <li>Microsoft Office With PPM</li>
+              <li>Primavera with PPM</li>
+            </ul>
+          </div>
+
+          <!-- Hybrid -->
+          <div class="col-md-3 mb-3 border-start border-2 ps-4">
+            <h6 class="fw-bold text-danger">Hybrid</h6>
+            <ul class="list-unstyled small">
+              <li>AutoCAD 3D</li>
+              <li>3D Printing</li>
+              <li>ANSYS Fluent</li>
+              <li>Autodesk Inventor</li>
+              <li>ANSYS Workbench</li>
+              <li>GD&T</li>
+              <li>NX CAM</li>
+              <li>NX Nastran</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="text-center py-4" style="background-color: #e31e24; color: white;">
+      © CADD Centre 2025, All rights reserved
+    </div>
+  </footer>
+  <script src="{% static 'js/script.js' %}"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+</body>
+
+</html>
